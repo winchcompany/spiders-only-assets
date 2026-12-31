@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Made in code: the models</title>
+    <meta
+      name="description"
+      content="The 3D models of Spiders Only, each one written in JavaScript. Turn them around and read how they're made."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="site/style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.js" } }
+    </script>
+  </head>
+  <body class="models">
+    <header>
+      <h1>Made in code</h1>
+      <nav>
+        <a href="index.html" aria-current="page">Models</a>
+        <a href="sounds.html">Sounds and music</a>
+        <a href="https://spidersonly.com/">Play the game</a>
+      </nav>
+    </header>
+    <nav id="list" aria-label="Models"></nav>
+    <main>
+      <div id="stage">
+        <canvas id="view" aria-label="The model. Drag to turn it, scroll to come closer."></canvas>
+        <p id="hint">Drag to turn. Scroll or pinch to come closer.</p>
+      </div>
+      <form id="options" aria-label="Options"></form>
+    </main>
+    <section id="source" aria-label="The code">
+      <div id="files" role="tablist"></div>
+      <pre id="code" tabindex="0"></pre>
+    </section>
+    <noscript>This page draws with JavaScript.</noscript>
+    <script type="module" src="site/viewer.js"></script>
+  </body>
+</html>
