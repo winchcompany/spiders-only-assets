@@ -127,7 +127,10 @@ footer { padding: 9px 20px 11px; border-top: 1px solid var(--edge); color: var(-
 .song label { display: flex; align-items: center; gap: 10px; min-height: 40px; color: var(--dim); font-size: 19px; }
 .song output { min-width: 4ch; color: var(--pale); font-variant-numeric: tabular-nums; }
 .song input { width: 120px; accent-color: var(--lamp); }
+.jump { display: none; }
 @media (max-width: 860px) {
+  .sounds .jump { display: block; }
+  .jump a { display: inline-block; padding: 10px 0; }
   .sounds main { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
