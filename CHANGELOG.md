@@ -7,3 +7,4 @@
 - One page to start from: [hello.html](examples/hello.html).
 - [How it's made](HOW-ITS-MADE.md), and [a list of everything](LIST.md).
 - 14 more songs, from the party games. That makes 18.
+- Moved to the Winch Company account. The demo and the files have a new address, so update any link to the old one.
