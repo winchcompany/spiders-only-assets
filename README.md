@@ -8,6 +8,8 @@
 
 [Spiders Only](https://spidersonly.com/) is a word game about jumping spiders in a dark house. These are its models, sounds and music. There are no model files or recordings behind them: every shape, texture, sound and note is JavaScript.
 
+**Use them in anything, just [say where they're from](#license).** Spiders Only is published by The Winch Company LLC. © 2026 The Winch Company LLC or its licensors.
+
 ## The spider
 
 <a href="models/spider/spider.js"><img src="site/walk.webp" width="800" alt="The jumping spider, walking"></a>
@@ -102,14 +104,16 @@ or `python3 -m http.server`. Then open the address it prints.
 
 ## License
 
-**Models, sounds and code: free for anything, no credit needed.** Everything outside of the folders `music`, `brand` and `vendor` is [CC0](LICENSE).
+Copyright © 2026 The Winch Company LLC or its licensors.
 
-**Music: free for anything, with credit.** Everything in `music` is [CC BY 4.0](music/LICENSE). Write something like:
+**Models, sounds, music and code: use them in anything, also in things you sell, and say where they're from.** They're [CC BY 4.0](LICENSE). Put this line in your credits or next to your work, and mention it if you changed something:
 
-> Music from Spiders Only (https://spidersonly.com), CC BY 4.0
+```
+From Spiders Only (https://spidersonly.com), CC BY 4.0
+```
 
-`vendor` has [three.js](https://threejs.org) r128, which is [MIT](vendor/three.LICENSE.txt), and the [VT323](https://fonts.google.com/specimen/VT323) font, under the [Open Font License](vendor/vt323.LICENSE.txt).
+**Not yours to use: the name Spiders Only, its logo, and the folder [`brand`](brand/LICENSE).** The game itself and its other characters aren't in here. Please don't present your project as Spiders Only, or as made by us.
 
-**Not free: the name Spiders Only, its logo, and the folder [`brand`](brand/LICENSE).** The game's other characters and the game itself aren't in here. Please don't present your project as Spiders Only, or as made by us.
+**Made by others:** [three.js](https://threejs.org) r128 is [MIT](vendor/three.LICENSE.txt), and the [VT323](https://fonts.google.com/specimen/VT323) font has the [Open Font License](vendor/vt323.LICENSE.txt). Both are in `vendor`.
 
 Made with three.js and Claude Code.

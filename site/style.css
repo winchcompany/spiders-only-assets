@@ -43,14 +43,16 @@ header nav a { padding: 7px 0; color: var(--dim); text-decoration: none; }
 header nav a:hover { color: var(--pale); }
 header nav a[aria-current] { color: var(--pale); box-shadow: 0 2px 0 var(--lamp); }
 
+footer { padding: 9px 20px 11px; border-top: 1px solid var(--edge); color: var(--dim); font-size: 17px; line-height: 1.2; }
+
 /* ---------- models */
 .models {
   display: grid;
-  grid-template: auto minmax(0, 1fr) / 190px minmax(0, 1fr) minmax(0, 1fr);
+  grid-template: auto minmax(0, 1fr) auto / 190px minmax(0, 1fr) minmax(0, 1fr);
   height: 100vh;
   height: 100dvh;
 }
-.models header { grid-column: 1 / -1; }
+.models header, .models footer { grid-column: 1 / -1; }
 #list { overflow: auto; padding: 8px 0 20px; border-right: 1px solid var(--edge); }
 #list h2 { margin: 14px 20px 4px; font-size: 18px; font-weight: 400; color: var(--dim); }
 #list a { display: block; padding: 5px 20px; color: var(--pale); text-decoration: none; }
@@ -86,7 +88,7 @@ header nav a[aria-current] { color: var(--pale); box-shadow: 0 2px 0 var(--lamp)
 .k { color: var(--silk); }
 
 @media (max-width: 1000px) {
-  .models { grid-template: auto auto minmax(0, 1fr) minmax(0, 0.8fr) / minmax(0, 1fr); }
+  .models { grid-template: auto auto minmax(0, 1fr) minmax(0, 0.8fr) auto / minmax(0, 1fr); }
   #list { display: flex; align-items: center; overflow: auto hidden; padding: 0 12px; border: 0; border-bottom: 1px solid var(--edge); scrollbar-width: none; }
   #list h2 { display: none; }
   #list a { flex: none; padding: 11px 12px; white-space: nowrap; }
