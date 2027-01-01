@@ -14,4 +14,4 @@ Nobody modeled, photographed or recorded anything for this. It's all typed. Here
 
 **Sounds.** One second of noise and a handful of plain tones, shaped by filters. A thump is a tone that falls. Silk is a tone that climbs. [kit.js](sounds/kit.js), [effects.js](sounds/effects.js)
 
-**Music.** The songs are written as letters, `D2 . A2 . D2`, and a small band of made-up instruments plays them live. That's why a song can speed up while it plays, and why you can't hear where it starts over. [songs.js](music/songs.js), [player.js](music/player.js)
+**Music.** The songs are written as letters, `D2 . A2 . D2`, and a small band of made-up instruments plays them live. That's why a song can speed up while it plays, and why you can't hear where it starts over. For the party games the chords come first, and the bass line follows from them. [songs.js](music/songs.js), [party.js](music/party.js), [player.js](music/player.js)

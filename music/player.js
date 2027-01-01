@@ -7,7 +7,11 @@
 //   music.play('chase', { bpm: 150, level: 3, up: 1 });   // faster and a half step higher, no jump
 //   music.sting('win');                      // a short one, over everything
 //   music.stop();
-import { SONGS, noteNumber, readDrums, readNotes } from './songs.js';
+import { SONGS as HOUSE, noteNumber, readDrums, readNotes } from './songs.js';
+import { PARTY } from './party.js';
+
+/** Everything the band can play. */
+export const SONGS = { ...HOUSE, ...PARTY };
 
 const hertz = (note) => 440 * 2 ** ((note - 69) / 12);
 const pitch = (name) => hertz(noteNumber(name));
@@ -17,7 +21,11 @@ for (const [id, song] of Object.entries(SONGS))
   parts[id] = song.parts.map((part) => ({
     volume: 1,
     ...part,
-    steps: part.drums ? readDrums(part.drums) : readNotes(part.notes),
+    steps: part.drums
+      ? readDrums(part.drums)
+      : typeof part.notes === 'string'
+        ? readNotes(part.notes)
+        : part.notes,
   }));
 
 /** How long a song takes until it comes round again, in seconds. */
@@ -157,18 +165,94 @@ export function musicPlayer(audio, destination, { volume = 0.5 } = {}) {
       oscillator('triangle', f, t, d * 1.1, l, -9);
       oscillator('sawtooth', f, t, d * 1.1, l, 9);
     },
+    // a dented tuba
+    horn(f, t, d, v) {
+      const length = Math.max(0.13, d * 0.92);
+      const g = audio.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(v, t + 0.028);
+      g.gain.linearRampToValueAtTime(v * 0.7, t + length * 0.7);
+      g.gain.linearRampToValueAtTime(0.0001, t + length + 0.05);
+      g.connect(hush);
+      const l = lowpass(300, g, 1.2);
+      l.frequency.setValueAtTime(260, t);
+      l.frequency.linearRampToValueAtTime(1250, t + 0.05);
+      l.frequency.exponentialRampToValueAtTime(520, t + length);
+      const o = oscillator('sawtooth', f * 0.985, t, length + 0.06, l, -5);
+      o.frequency.linearRampToValueAtTime(f, t + 0.04);
+      oscillator('sawtooth', f, t, length + 0.06, l, 6);
+    },
+    // a rubber band on a cigar box
+    twang(f, t, d, v) {
+      const length = Math.max(0.28, Math.min(0.75, d * 1.5));
+      const l = lowpass(2600, envelope(t, 0.002, v, length, 0.7), 2.2);
+      l.frequency.setValueAtTime(3000, t);
+      l.frequency.exponentialRampToValueAtTime(480, t + length * 0.7);
+      const o = oscillator('sawtooth', f * 1.022, t, length, l, -4);
+      o.frequency.exponentialRampToValueAtTime(f, t + 0.05);
+      oscillator('square', f, t, length, l, 5);
+    },
+    // hairpins on a matchbox
+    pins(f, t, d, v) {
+      const cents = wow(t) * 0.4;
+      oscillator('sine', f, t, 0.75, envelope(t, 0.002, v, 0.65, 0.5), cents);
+      oscillator('triangle', f * 2, t, 0.2, envelope(t, 0.001, v * 0.22, 0.16), cents);
+      oscillator('sine', f * 5.6, t, 0.06, envelope(t, 0.001, v * 0.2, 0.04));
+    },
+    // wooden spoons
+    spoons(f, t, d, v) {
+      oscillator('sine', f, t, 0.32, envelope(t, 0.001, v, 0.26, 0.3));
+      oscillator('sine', f * 3.94, t, 0.1, envelope(t, 0.001, v * 0.4, 0.07));
+      hit(t, v * 0.5, 1700, 1.5, 0.012);
+    },
+    // an upright piano nobody tuned
+    piano(f, t, d, v) {
+      const length = Math.max(0.3, Math.min(1.1, d * 1.3));
+      const l = lowpass(2400, envelope(t, 0.003, v, length, 0.35), 0.8);
+      l.frequency.setValueAtTime(2900, t);
+      l.frequency.exponentialRampToValueAtTime(700, t + length * 0.6);
+      oscillator('triangle', f, t, length, l, -8 + wow(t) * 0.3);
+      oscillator('sawtooth', f, t, length, l, 8);
+      oscillator('sine', f * 2.003, t, length * 0.5, l);
+    },
+    // somebody whistling in the next room
+    whistle(f, t, d, v) {
+      const length = Math.max(0.14, d * 0.94);
+      const g = audio.createGain();
+      const send = audio.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(v, t + 0.045);
+      g.gain.linearRampToValueAtTime(v * 0.8, t + length * 0.7);
+      g.gain.linearRampToValueAtTime(0.0001, t + length + 0.04);
+      g.connect(hush);
+      send.gain.value = 0.5;
+      g.connect(send).connect(echo);
+      const o = oscillator('sine', f * 0.955, t, length + 0.05, g);
+      o.frequency.exponentialRampToValueAtTime(f, t + 0.06);
+      if (length > 0.4) {
+        const shake = audio.createGain();
+        shake.gain.setValueAtTime(0, t);
+        shake.gain.linearRampToValueAtTime(f * 0.013, t + 0.35);
+        shake.connect(o.frequency);
+        oscillator('sine', 5.1, t, length, shake);
+      }
+      hit(t, v * 0.5, f, 6, Math.min(0.12, length));
+    },
+    // the same whistle, for something coming down from a shelf
+    fall(f, t, d, v) {
+      const length = Math.max(0.3, d * 0.95);
+      const o = oscillator('sine', f * 1.5, t, length, envelope(t, 0.03, v, length, 0.5));
+      o.frequency.exponentialRampToValueAtTime(f * 0.5, t + length);
+    },
   };
 
   const drums = {
     // a thump on the floorboards
     x: (t, v) =>
-      oscillator(
-        'sine',
-        120,
-        t,
-        0.2,
-        envelope(t, 0.001, 0.4 * v, 0.17),
-      ).frequency.exponentialRampToValueAtTime(43, t + 0.12),
+      oscillator('sine', 120, t, 0.2, envelope(t, 0.001, 0.4 * v, 0.17)).frequency.exponentialRampToValueAtTime(
+        43,
+        t + 0.12,
+      ),
     // a cupboard door
     o: (t, v) => hit(t, 0.4 * v, 900, 1.2, 0.13, { wet: 0.3 }),
     // a clock
@@ -187,6 +271,31 @@ export function musicPlayer(audio, destination, { volume = 0.5 } = {}) {
       o.frequency.linearRampToValueAtTime(330, t + 0.17);
       o.frequency.linearRampToValueAtTime(240, t + 0.36);
     },
+    // hands
+    p: (t, v) =>
+      [0, 0.011, 0.024].forEach((q, i) =>
+        hit(t + q, 0.34 * v * (i > 1 ? 1.2 : 0.6), 1250, 1.1, i > 1 ? 0.1 : 0.012, { wet: 0.35 }),
+      ),
+    // a snap of the fingers
+    f: (t, v) => {
+      hit(t, 0.42 * v, 2100, 4, 0.03, { wet: 0.5 });
+      hit(t + 0.004, 0.2 * v, 1150, 3, 0.02);
+    },
+    // a spoon on a jar
+    j: (t, v) => {
+      oscillator('sine', 2217, t, 0.3, envelope(t, 0.001, 0.05 * v, 0.26, 0.4));
+      oscillator('sine', 3530, t, 0.12, envelope(t, 0.001, 0.028 * v, 0.1));
+    },
+    // a pot, from underneath
+    b: (t, v) => {
+      const o = oscillator('sine', 210, t, 0.2, envelope(t, 0.001, 0.3 * v, 0.17));
+      o.frequency.exponentialRampToValueAtTime(96, t + 0.13);
+      hit(t, 0.16 * v, 520, 1, 0.04);
+    },
+    // a brush on a tray
+    z: (t, v) => hit(t, 0.17 * v, 2400, 0.6, 0.11, { wet: 0.2 }),
+    // rice in a tin
+    h: (t, v) => hit(t, 0.075 * v, 5200, 1, 0.03, { type: 'highpass' }),
   };
 
   // ---------- short ones, for moments
@@ -247,14 +356,15 @@ export function musicPlayer(audio, destination, { volume = 0.5 } = {}) {
   const swung = ({ id, step, bpm }) => (30 / bpm) * (1 + (step % 2 ? -1 : 1) * SONGS[id].swing);
 
   function playStep({ id, step, bpm, level: how, up }, t) {
+    const { bar = 8, loud = 1 } = SONGS[id];
     for (const part of parts[id]) {
       if (part.from > how) continue;
       const now = part.steps[step % part.steps.length];
       if (!now || now === '.') continue;
-      if (part.drums) drums[now](t, part.volume * (step % 8 === 0 ? 1.12 : 1));
+      if (part.drums) drums[now](t, part.volume * loud * (step % bar === 0 ? 1.12 : 1));
       else
         for (const note of now.notes)
-          band[part.play](hertz(note + up), t, (30 / bpm) * now.length, part.volume);
+          band[part.play](hertz(note + up), t, (30 / bpm) * now.length, part.volume * loud);
     }
     // the last bar before it comes round again gets a little roll, so a loop never feels like one
     if (id === 'chase' && how > 0 && step % 64 >= 61) drums.k(t + 15 / bpm, 0.8);
@@ -316,11 +426,13 @@ export function musicPlayer(audio, destination, { volume = 0.5 } = {}) {
       stings[id](audio.currentTime + 0.02 + at);
     },
 
-    /** For making a file: put a whole piece into an OfflineAudioContext at once. */
-    write(id, { seconds, bpm = SONGS[id].bpm, level: how = 1, up = 0 }) {
+    /**
+     * For making a file with an OfflineAudioContext. Gives back a function that writes
+     * everything up to a moment, so a long song can go in bit by bit: that's much faster.
+     */
+    write(id, { bpm = SONGS[id].bpm, level: how = 1, up = 0 } = {}) {
       playing = { id, step: 0, at: 0, bpm, level: how, up };
-      until(seconds);
-      playing = null;
+      return until;
     },
   };
 }

@@ -1,7 +1,8 @@
 // The notes. Read a line from left to right, one step after another:
 //   D5   play it      .   rest      -   hold the last note      D4+F4   both at once
 // The | only helps you read. `from` is the level where an instrument joins in, 0 to 3.
-// Drums have one letter a step: x thump, o door, t tick, k tock, s brush, r bones, c hinge.
+// Drums have one letter a step: x thump, o door, t tick, k tock, s brush, r bones, c hinge,
+// p hands, f fingers, j jar, b pot, z brush on a tray, h rice in a tin.
 
 export const SONGS = {
   // The theme. D minor. The trick is the flat second (E flat) that walks in just
@@ -10,6 +11,7 @@ export const SONGS = {
     name: 'The chase',
     bpm: 128,
     swing: 0.13,
+    loud: 0.49,
     parts: [
       {
         play: 'bass',

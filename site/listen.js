@@ -1,8 +1,7 @@
 // The page with the sounds. Everything is made while you listen. The files are there to take.
 import { effects } from '../sounds/effects.js';
 import { soundKit } from '../sounds/kit.js';
-import { SONGS } from '../music/songs.js';
-import { STINGS, musicPlayer } from '../music/player.js';
+import { SONGS, STINGS, musicPlayer } from '../music/player.js';
 
 let audio, kit, loudKit, music;
 /** Browsers allow sound only after a press, so this starts with the first one. */
@@ -62,9 +61,7 @@ for (const group of new Set(effects.map((e) => e.group)))
         { className: 'keys' },
         ...effects
           .filter((e) => e.group === group)
-          .map((e) =>
-            key(e, `sounds/files/${e.id}.wav`, () => e.play(e.id === 'jump-scare' ? loudKit : kit)),
-          ),
+          .map((e) => key(e, `sounds/files/${e.id}.wav`, () => e.play(e.id === 'jump-scare' ? loudKit : kit))),
       ),
     );
 
@@ -83,7 +80,12 @@ for (const [id, song] of Object.entries(SONGS)) {
   button.setAttribute('aria-label', `Play or stop ${song.name}`);
   const top = Math.max(...song.parts.map((p) => p.from));
   const speed = make('input', { type: 'range', min: 60, max: 190, value: song.bpm });
-  const level = make('input', { type: 'range', min: 0, max: top, value: Math.min(1, top) });
+  const level = make('input', {
+    type: 'range',
+    min: 0,
+    max: top,
+    value: song.bar ? Math.min(2, top) : Math.min(1, top),
+  });
   const settings = () => ({ bpm: +speed.value, level: +level.value });
   const turn = make('div', { className: 'turn' });
   const slider = (label, input, text) => {
@@ -117,5 +119,5 @@ for (const [id, song] of Object.entries(SONGS)) {
     ),
     turn,
   );
-  document.getElementById('songs').append(box);
+  document.getElementById(song.bar ? 'party' : 'songs').append(box);
 }

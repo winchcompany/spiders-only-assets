@@ -99,7 +99,7 @@ or `python3 -m http.server`. Then open the address it prints.
 | `examples` | One page to start from |
 | `lib` | The tools: shapes, painted textures, the retro shader |
 | `sounds` | 31 sounds, and the kit they're made with |
-| `music` | Four songs, six short ones, and the band that plays them |
+| `music` | 18 songs, six short ones, and the band that plays them |
 | `site` | The two pages and the small pictures |
 | `brand` | The logo and banner (not free, see below) |
 | `tools` | Turns the code into `.glb`, `.wav` and `.mp3` files |

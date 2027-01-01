@@ -1,6 +1,7 @@
 // Makes the files in music/files and sounds/files from the code.
 // Needs playwright (for a browser that can play the code) and ffmpeg.
-//   node tools/render-audio.mjs
+//   node tools/render-audio.mjs              everything
+//   node tools/render-audio.mjs chase knock  only these
 import { execFileSync } from 'node:child_process';
 import { createReadStream, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -57,15 +58,15 @@ const report = (name, { top, wav }, path) => {
   console.log(name.padEnd(22), 'loudest point as played:', top.toFixed(3));
 };
 
+const only = process.argv.slice(2);
+const wanted = (id) => !only.length || only.includes(id);
 for (const dir of ['music/files', 'sounds/files']) {
-  rmSync(root + dir, { recursive: true, force: true });
+  if (!only.length) rmSync(root + dir, { recursive: true, force: true });
   mkdirSync(root + dir, { recursive: true });
 }
 
-const effects = await page.evaluate(async () =>
-  (await import('/sounds/effects.js')).effects.map((e) => e.id),
-);
-for (const id of effects) {
+const effects = await page.evaluate(async () => (await import('/sounds/effects.js')).effects.map((e) => e.id));
+for (const id of effects.filter(wanted)) {
   const made = await page.evaluate(async (id) => {
     const { effects } = await import('/sounds/effects.js');
     const { soundKit } = await import('/sounds/kit.js');
@@ -78,11 +79,10 @@ for (const id of effects) {
 // Songs are played twice and the second round is kept, so the end still rings into
 // the start and the file loops.
 const pieces = await page.evaluate(async () => {
-  const { SONGS } = await import('/music/songs.js');
-  const { STINGS } = await import('/music/player.js');
+  const { SONGS, STINGS } = await import('/music/player.js');
   return [...Object.keys(SONGS).map((id) => ({ id, song: true })), ...STINGS];
 });
-for (const { id, song } of pieces) {
+for (const { id, song } of pieces.filter((piece) => wanted(piece.id))) {
   const made = await page.evaluate(
     async ({ id, song }) => {
       const { STINGS, loopSeconds, musicPlayer } = await import('/music/player.js');
@@ -90,8 +90,14 @@ for (const { id, song } of pieces) {
       const seconds = song ? round * 2 : STINGS.find((s) => s.id === id).seconds;
       return render(seconds, round, 0.7, (audio) => {
         const music = musicPlayer(audio, audio.destination);
-        if (song) music.write(id, { seconds, level: 3 });
-        else music.sting(id);
+        if (!song) return music.sting(id);
+        const until = music.write(id, { level: 3 });
+        until(4);
+        for (let t = 3; t < seconds; t += 3)
+          audio.suspend(t).then(() => {
+            until(Math.min(seconds, t + 4));
+            audio.resume();
+          });
       });
     },
     { id, song },
@@ -102,7 +108,7 @@ for (const { id, song } of pieces) {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wav, '-map_metadata', '-1', ...how]);
   convert(
     '-b:a',
-    '160k',
+    song ? '96k' : '160k',
     '-metadata',
     `title=${id}`,
     '-metadata',

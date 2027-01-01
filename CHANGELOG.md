@@ -6,3 +6,4 @@
 - All 28 models as `.glb`, for Blender and other 3D tools. The demo can save one with your colors.
 - One page to start from: [hello.html](examples/hello.html).
 - [How it's made](HOW-ITS-MADE.md), and [a list of everything](LIST.md).
+- 14 more songs, from the party games. That makes 18.

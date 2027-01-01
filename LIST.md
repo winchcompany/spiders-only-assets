@@ -54,6 +54,25 @@ Press a name to see it or hear it on the demo page. A `.glb` opens in Blender, U
 | [Music box waltz](https://rowanwinch.github.io/spiders-only-assets/sounds.html) | 84 beats a minute | [mp3](music/files/waltz.mp3), [ogg](music/files/waltz.ogg) |
 | [Waiting room](https://rowanwinch.github.io/spiders-only-assets/sounds.html) | 104 beats a minute | [mp3](music/files/waiting.mp3), [ogg](music/files/waiting.ogg) |
 
+### From the party games
+
+| Name | Speed | Files |
+| --- | --- | --- |
+| [Clapping game](https://rowanwinch.github.io/spiders-only-assets/sounds.html) | 126 beats a minute | [mp3](music/files/clapping-game.mp3), [ogg](music/files/clapping-game.ogg) |
+| [Tuba and whistle](https://rowanwinch.github.io/spiders-only-assets/sounds.html) | 108 beats a minute | [mp3](music/files/tuba-and-whistle.mp3), [ogg](music/files/tuba-and-whistle.ogg) |
+| [Rubber bands](https://rowanwinch.github.io/spiders-only-assets/sounds.html) | 150 beats a minute | [mp3](music/files/rubber-bands.mp3), [ogg](music/files/rubber-bands.ogg) |
+| [Tango on tiptoe](https://rowanwinch.github.io/spiders-only-assets/sounds.html) | 104 beats a minute | [mp3](music/files/tango-on-tiptoe.mp3), [ogg](music/files/tango-on-tiptoe.ogg) |
+| [Nothing to see here](https://rowanwinch.github.io/spiders-only-assets/sounds.html) | 98 beats a minute | [mp3](music/files/nothing-to-see.mp3), [ogg](music/files/nothing-to-see.ogg) |
+| [The runway](https://rowanwinch.github.io/spiders-only-assets/sounds.html) | 118 beats a minute | [mp3](music/files/runway.mp3), [ogg](music/files/runway.ogg) |
+| [Tiny restaurant](https://rowanwinch.github.io/spiders-only-assets/sounds.html) | 106 beats a minute | [mp3](music/files/tiny-restaurant.mp3), [ogg](music/files/tiny-restaurant.ogg) |
+| [The professor](https://rowanwinch.github.io/spiders-only-assets/sounds.html) | 94 beats a minute | [mp3](music/files/professor.mp3), [ogg](music/files/professor.ogg) |
+| [A warm spot](https://rowanwinch.github.io/spiders-only-assets/sounds.html) | 82 beats a minute | [mp3](music/files/warm-spot.mp3), [ogg](music/files/warm-spot.ogg) |
+| [Spinning wheel](https://rowanwinch.github.io/spiders-only-assets/sounds.html) | 104 beats a minute | [mp3](music/files/spinning-wheel.mp3), [ogg](music/files/spinning-wheel.ogg) |
+| [Whispers](https://rowanwinch.github.io/spiders-only-assets/sounds.html) | 100 beats a minute | [mp3](music/files/whispers.mp3), [ogg](music/files/whispers.ogg) |
+| [Something asleep](https://rowanwinch.github.io/spiders-only-assets/sounds.html) | 90 beats a minute | [mp3](music/files/something-asleep.mp3), [ogg](music/files/something-asleep.ogg) |
+| [Old typewriter](https://rowanwinch.github.io/spiders-only-assets/sounds.html) | 112 beats a minute | [mp3](music/files/typewriter.mp3), [ogg](music/files/typewriter.ogg) |
+| [Two opinions](https://rowanwinch.github.io/spiders-only-assets/sounds.html) | 116 beats a minute | [mp3](music/files/two-opinions.mp3), [ogg](music/files/two-opinions.ogg) |
+
 The ogg files loop without a gap. An mp3 always has a tiny silence at the ends.
 
 ## Short music
