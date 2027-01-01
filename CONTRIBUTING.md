@@ -1,6 +1,6 @@
 # Something broken, or something to add?
 
-**Broken:** [open an issue](https://github.com/rowanwinch/spiders-only-assets/issues/new/choose). Say what you did, what you saw, and which browser or program it was. A picture helps a lot.
+**Broken:** [open an issue](https://github.com/Winch-Company/spiders-only-assets/issues/new/choose). Say what you did, what you saw, and which browser or program it was. A picture helps a lot.
 
 **Fixes** are welcome as a pull request. There's nothing to build or install: change a file, run `npx serve`, and look at it. Small ones are easier to say yes to.
 

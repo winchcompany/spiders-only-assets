@@ -1,8 +1,8 @@
-<p align="center"><a href="https://rowanwinch.github.io/spiders-only-assets/"><img src="brand/banner.png" alt="Spiders Only: 3D models, sounds and music made in code"></a></p>
+<p align="center"><a href="https://winch-company.github.io/spiders-only-assets/"><img src="brand/banner.png" alt="Spiders Only: 3D models, sounds and music made in code"></a></p>
 
 <h3 align="center">
-  <a href="https://rowanwinch.github.io/spiders-only-assets/">Turn the models</a> &nbsp;·&nbsp;
-  <a href="https://rowanwinch.github.io/spiders-only-assets/sounds.html">Play the sounds</a> &nbsp;·&nbsp;
+  <a href="https://winch-company.github.io/spiders-only-assets/">Turn the models</a> &nbsp;·&nbsp;
+  <a href="https://winch-company.github.io/spiders-only-assets/sounds.html">Play the sounds</a> &nbsp;·&nbsp;
   <a href="https://spidersonly.com/">Play the game</a>
 </h3>
 
@@ -55,7 +55,7 @@ Press one to see its code.
 
 ## Use a model in Blender, Unity or Godot
 
-Take the `.glb` from [the list](LIST.md). Or open [the demo](https://rowanwinch.github.io/spiders-only-assets/), pick your colors, and press Save as .glb.
+Take the `.glb` from [the list](LIST.md). Or open [the demo](https://winch-company.github.io/spiders-only-assets/), pick your colors, and press Save as .glb.
 
 The shape and the painted textures come along. The big pixels and the walking don't, because those are code. We opened all 28 in Blender. Unity needs its free [glTFast](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@latest) package, and we haven't tried it there or in Godot.
 
