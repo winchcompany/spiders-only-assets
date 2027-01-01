@@ -190,6 +190,27 @@ function drawFiles() {
   openFile(picked.files[0]);
 }
 
+// ---------- the .glb, with the colors you picked
+$('glb').onclick = async () => {
+  const button = $('glb');
+  const { title, id } = picked;
+  button.disabled = true;
+  try {
+    const { toGlb } = await import('../lib/export.js');
+    const file = new Blob([await toGlb(shown.model)], { type: 'model/gltf-binary' });
+    const a = Object.assign(document.createElement('a'), {
+      href: URL.createObjectURL(file),
+      download: `${id}.glb`,
+    });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  } catch (error) {
+    console.error(error);
+    button.textContent = `The ${title.toLowerCase()} didn't save. Try again`;
+  }
+  button.disabled = false;
+};
+
 // ---------- the list
 for (const group of new Set(MODELS.map((m) => m.group))) {
   $('list').append(Object.assign(document.createElement('h2'), { textContent: group }));
@@ -207,6 +228,7 @@ function open() {
     if (here && $('list').scrollWidth > $('list').clientWidth)
       $('list').scrollTo({ left: a.offsetLeft - $('list').clientWidth / 2 + a.offsetWidth / 2 });
   }
+  $('glb').textContent = 'Save as .glb';
   document.title = `${picked.title} · Made in code`;
   turned = false;
   drawOptions();

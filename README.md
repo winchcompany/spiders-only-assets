@@ -51,34 +51,34 @@ Press one to see its code.
 <a href="models/room/piggy-bank.js"><img src="site/tiles/piggy-bank.webp" width="120" alt="Piggy bank"></a>
 <a href="models/room/milk-well.js"><img src="site/tiles/milk-well.webp" width="120" alt="Milk well"></a>
 
-## Use a model
+**[The whole list](LIST.md)** has every model, sound and song with its file.
 
-Every model is one file with a `build()` that returns a three.js group.
+## Use a model in Blender, Unity or Godot
+
+Take the `.glb` from [the list](LIST.md). Or open [the demo](https://rowanwinch.github.io/spiders-only-assets/), pick your colors, and press Save as .glb.
+
+The shape and the painted textures come along. The big pixels and the walking don't, because those are code. We opened all 28 in Blender. Unity needs its free [glTFast](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@latest) package, and we haven't tried it there or in Godot.
+
+## Use a model on a web page
+
+Save [hello.html](examples/hello.html) and double-click it. That's a spider in a straw hat, walking in a circle, in one file with nothing to install. Change the color and go from there.
+
+The part that matters:
 
 ```js
-import { buildSpider } from './models/spider/spider.js';
-import { walk } from './models/spider/walk.js';
-import { build as strawHat } from './models/wearables/straw-hat.js';
-import { dress } from './lib/wearing.js';
-import { update } from './lib/look.js';
-
 const spider = buildSpider({ color: '#c4502e', marking: 4 });
 dress(spider, strawHat(), 'hat');
 scene.add(spider);
 
-function frame(t) {
-  spider.position.z -= 0.05;
-  walk(spider.body, t); // the feet stay where they stand until it's their turn
-  update(camera, width, height);
-  renderer.render(scene, camera);
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
+// every frame: you move the spider, the feet follow
+spider.position.z -= 0.05;
+walk(spider.body, t);
+update(camera, width, height);
 ```
 
-Models that move have `animate(t)`, with the time in milliseconds.
+Every model is one file with a `build()` that returns a [three.js](https://threejs.org) group. Models that move by themselves have `animate(t)`, with the time in milliseconds. The example loads from our demo page. For something you want to keep online, copy the files to your own site.
 
-## Run it yourself
+## Run all of it yourself
 
 No build step. Download it, then start any small web server in the folder:
 
@@ -95,12 +95,16 @@ or `python3 -m http.server`. Then open the address it prints.
 | `models/spider` | The spider: body, fur, 28 markings, stockings, and how it walks |
 | `models/wearables` | 18 things it can wear |
 | `models/room` | 9 things from the house |
+| `models/files` | All 28 as `.glb` |
+| `examples` | One page to start from |
 | `lib` | The tools: shapes, painted textures, the retro shader |
 | `sounds` | 31 sounds, and the kit they're made with |
 | `music` | Four songs, six short ones, and the band that plays them |
 | `site` | The two pages and the small pictures |
 | `brand` | The logo and banner (not free, see below) |
-| `tools` | Turns the sound code into files |
+| `tools` | Turns the code into `.glb`, `.wav` and `.mp3` files |
+
+Curious how a spider gets typed? Read [how it's made](HOW-ITS-MADE.md). Found something broken, or made something with these? [Tell us](CONTRIBUTING.md).
 
 ## License
 

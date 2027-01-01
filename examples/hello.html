@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A spider in a straw hat</title>
+<style>
+  body { margin: 0; background: #1e1a28; }
+  canvas { display: block; width: 100vw; height: 100vh; image-rendering: pixelated; }
+</style>
+<canvas></canvas>
+<script type="importmap">
+  { "imports": { "three": "https://rowanwinch.github.io/spiders-only-assets/vendor/three.module.js" } }
+</script>
+<script type="module">
+  // From Spiders Only (https://spidersonly.com), CC BY 4.0
+  import * as THREE from 'three';
+  import { buildSpider } from 'https://rowanwinch.github.io/spiders-only-assets/models/spider/spider.js';
+  import { walk } from 'https://rowanwinch.github.io/spiders-only-assets/models/spider/walk.js';
+  import { build as strawHat } from 'https://rowanwinch.github.io/spiders-only-assets/models/wearables/straw-hat.js';
+  import { dress } from 'https://rowanwinch.github.io/spiders-only-assets/lib/wearing.js';
+  import { update } from 'https://rowanwinch.github.io/spiders-only-assets/lib/look.js';
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('canvas'), alpha: true });
+
+  const spider = buildSpider({ color: '#c4502e', marking: 4 }); // try other colors, and 0 to 27
+  dress(spider, strawHat(), 'hat');
+  scene.add(spider);
+
+  function frame(t) {
+    requestAnimationFrame(frame);
+    const width = Math.ceil(innerWidth / 2); // half the size, for big pixels
+    const height = Math.ceil(innerHeight / 2);
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.position.set(0, 6, Math.max(11, 9 / camera.aspect));
+    camera.lookAt(0, 0, 0);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+
+    // walk in a circle: you move the spider, the feet follow
+    const way = t / 1000;
+    spider.position.set(Math.sin(way) * 3, 0, Math.cos(way) * 3);
+    spider.body.rotation.y = way - Math.PI / 2;
+    walk(spider.body, t);
+
+    update(camera, width, height);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+</script>
